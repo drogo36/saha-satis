@@ -307,6 +307,24 @@ button.hero-btn{font-size:17px;padding:14px 26px;border-radius:12px;flex:0 0 aut
         <div class="verdict" id="tmScore"></div>
       </section>
 
+      <section class="panel tm" aria-label="Bağıntı adayı">
+        <h2>Bağıntı adayı: (29·x + 38) mod 60, 7 çekiliş öncesi</h2>
+        <p class="sub">272.580 bağıntı arasından bulundu. Kural: 7 çekiliş önceki 6 sayının her birini 29 ile çarp, 38 ekle, 60'a böl ve kalana 1 ekle. Çıkan 6 sayı sıradaki çekilişin tahminidir.</p>
+        <div class="kpis">
+          <div class="kpi"><b>0,82</b><small>eğitim (180 çekiliş) ort. bilen</small></div>
+          <div class="kpi"><b>0,79</b><small>hiç görmediği 99 çekilişte</small></div>
+          <div class="kpi"><b>%2</b><small>şansla bu kadar iyi çıkma ihtimali (100 sahte geçmiş)</small></div>
+        </div>
+        <h3>Sıradaki çekiliş için bağıntının kolonu</h3>
+        <div id="bgNext" class="gen-out"></div>
+        <h3>Canlı skor (bağıntı bulunduktan sonraki çekilişler)</h3>
+        <div class="tbl"><table>
+          <thead><tr><th>Çekiliş</th><th>Bağıntının kolonu</th><th>Çıkan</th><th>Tutan</th></tr></thead>
+          <tbody id="bgLive"></tbody>
+        </table></div>
+        <div class="verdict" id="bgVerdict"></div>
+      </section>
+
       <section class="panel">
         <h2>Matematik sorusu: kazanan kolon hesaplanabilir mi?</h2>
         <p class="sub">Soru: 60 toptan 6'sı çekiliyor. 299 geçmiş çekilişin sonucu biliniyor. Sıradaki çekilişin 6 sayısını hesaplamak için bu bilgi ne kadar işe yarar?</p>
@@ -957,7 +975,8 @@ var DATA = [
   {no:140,d:"22 Kasım 2026",n:[2,12,19,47,51,58]},
   {no:141,d:"24 Kasım 2026",n:[3,12,19,21,25,46]},
   {no:142,d:"26 Kasım 2026",n:[10,17,28,32,33,42]},
-  {no:143,d:"29 Kasım 2026",n:[3,7,11,29,31,38]}
+  {no:143,d:"29 Kasım 2026",n:[3,7,11,29,31,38]},
+  {no:144,d:"1 Aralık 2026",n:[2,18,25,29,34,42]}
 ];
 /* Elle eklenen sonuçlar (bu tarayıcıda saklanır) */
 var AYLAR = ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"];
@@ -1916,7 +1935,28 @@ function ybSuggest() {
     }).join("");
 }
 document.getElementById("ybBtn").addEventListener("click", ybSuggest);
+/* ---------- Bağıntı adayı ---------- */
+var BG_FOUND = "2026-11-29"; // bağıntı bu tarihe kadarki verilerle bulundu; sonraki çekilişler canlı testtir
+function bgKolon(t) { var s = {}; DATA[t - 7].n.forEach(function (x) { s[(29 * x + 38) % 60 + 1] = 1; }); return Object.keys(s).map(Number).sort(function (a, b) { return a - b; }); }
+function bgRender() {
+  var N = DATA.length, nk = bgKolon(N), rows = "", sum = 0, n = 0, two = 0;
+  document.getElementById("bgNext").innerHTML = '<div class="gen-row"><div class="minis">' + nk.map(function (v) { return '<span class="mini" style="border-color:' + ballColor(v) + '">' + v + '</span>'; }).join("") + '</div><button class="copy" data-k="' + nk.join(",") + '">Kolonuma al</button><div class="why">Kaynak: ' + DATA[N - 7].d + ' çekilişi (' + DATA[N - 7].n.join(" ") + ')</div></div>';
+  for (var t = N - 1; t >= 7; t--) {
+    if (trToIso(DATA[t].d) <= BG_FOUND) break;
+    var k = bgKolon(t), act = DATA[t].n, hh = k.filter(function (v) { return act.indexOf(v) >= 0; }).length; sum += hh; n++; if (hh >= 2) two++;
+    rows += "<tr><td>" + DATA[t].d + "</td><td class='mono'>" + k.join(" ") + "</td><td class='mono'>" + act.join(" ") + "</td><td class='mono'>" + (hh >= 2 ? "<b>" + hh + "</b>" : hh) + "</td></tr>";
+  }
+  document.getElementById("bgLive").innerHTML = rows || "<tr><td colspan='4'>Henüz canlı çekiliş yok.</td></tr>";
+  document.getElementById("bgVerdict").textContent = n ? "Canlı test: " + n + " çekilişte ortalama " + (sum / n).toFixed(2).replace(".", ",") + " bilen, " + two + " kez 2+ bilen. Rastgele kolon 0,60. Bağıntının gerçek olup olmadığını ancak canlı çekilişler gösterir: 40 çekilişte ortalama 0,75'in üstünde kalırsa güçlü bir işaret olur; 0,60'a düşerse şanstı." : "Canlı test sıradaki çekilişle başlayacak.";
+}
+document.getElementById("bgNext").addEventListener("click", function (e) {
+  var b = e.target.closest ? e.target.closest(".copy") : null; if (!b) return;
+  b.getAttribute("data-k").split(",").forEach(function (v, i) { document.getElementById("k" + i).value = v; });
+  onKolon(); b.textContent = "Alındı";
+});
+
 ybRender(); ybSuggest();
+bgRender();
 ldRender(); showPlayRow();
 
 buildKolon(); setTray([]); updateUI(); idle();

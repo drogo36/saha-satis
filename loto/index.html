@@ -308,6 +308,44 @@ button.hero-btn{font-size:17px;padding:14px 26px;border-radius:12px;flex:0 0 aut
       </section>
 
       <section class="panel">
+        <h2>Matematik sorusu: kazanan kolon hesaplanabilir mi?</h2>
+        <p class="sub">Soru: 60 toptan 6'sı çekiliyor. 299 geçmiş çekilişin sonucu biliniyor. Sıradaki çekilişin 6 sayısını hesaplamak için bu bilgi ne kadar işe yarar?</p>
+        <h3>1. Olasılıklar (tek kolon için)</h3>
+        <div class="tbl"><table>
+          <thead><tr><th>Bilen</th><th>Olasılık</th><th>Ortalama kaç kolonda bir</th></tr></thead>
+          <tbody>
+            <tr><td>6</td><td class="mono">%0,000002</td><td class="mono">50.063.860</td></tr>
+            <tr><td>5</td><td class="mono">%0,0006</td><td class="mono">154.518</td></tr>
+            <tr><td>4</td><td class="mono">%0,04</td><td class="mono">2.332</td></tr>
+            <tr><td>3</td><td class="mono">%0,99</td><td class="mono">101</td></tr>
+            <tr><td>2</td><td class="mono">%9,48</td><td class="mono">10,6</td></tr>
+          </tbody>
+        </table></div>
+        <h3>2. Gereken bilgi</h3>
+        <p class="note">50.063.860 kolondan doğru olanı seçmek <b>25,6 bitlik</b> bilgi ister (log₂ 50.063.860). Geçmiş çekilişlerin sıradaki çekiliş hakkında taşıdığı bilgi, makine adilse <b>0 bit</b>tir: her çekilişte toplar sıfırdan karışır, önceki sonuç makineye bir iz bırakmaz. %100 tahmin için 25,6 bit gerekir, veride 0 bit vardır.</p>
+        <h3>3. Makine adil mi? (299 çekiliş, 10 test)</h3>
+        <p class="note">Sayı sıklığı (ki-kare 46,2; adil aralık 40–78), çekiliş günü, yıllar arası kararlılık, sayı çiftleri, ardışık çekilişler, tek/çift, düşük/yüksek, toplam, ardışık sayılar ve onluk dağılımı test edildi. <b>Hiçbirinde anlamlı sapma yok.</b> 10 testin birinde küçük bir sapma (3 çekiliş önceki sayılar) çıktı; 10 test yapıldığında birinin tesadüfen böyle çıkması beklenir.</p>
+        <h3>4. Makine öğrenmesi (199 çekiliş, her biri sadece geçmişle)</h3>
+        <div class="tbl"><table>
+          <thead><tr><th>Model</th><th>Ort. bilen</th><th>3 bilen</th><th>4 bilen</th></tr></thead>
+          <tbody>
+            <tr><td>Lojistik regresyon</td><td class="mono">0,63</td><td class="mono">3</td><td class="mono">1</td></tr>
+            <tr><td>Rastgele orman</td><td class="mono">0,56</td><td class="mono">1</td><td class="mono">1</td></tr>
+            <tr><td>Gradyan artırma</td><td class="mono">0,67</td><td class="mono">3</td><td class="mono">0</td></tr>
+            <tr><td>Dört modelin ortalaması</td><td class="mono">0,58</td><td class="mono">2</td><td class="mono">0</td></tr>
+            <tr class="best"><td>Rastgele kolon</td><td class="mono">0,60</td><td class="mono">~2</td><td class="mono">~0,1</td></tr>
+          </tbody>
+        </table></div>
+        <p class="note">Şansın normal oynama payı ±0,10. Dört model yarıştığında en iyisinin 0,67 ya da üstüne çıkma ihtimali tesadüfen bile <b>%25</b>; yani bu sonuç bir başarı işareti değil.</p>
+        <h3>5. Bir avantaj olsa ne kadar veride görünürdü?</h3>
+        <p class="note">Bir yöntem ortalamayı gerçekten 0,60'tan 0,70'e çıkarsaydı, bunu ayırt etmek için yaklaşık <b>200 kolon</b> (40 çekiliş) yeterdi; 0,80'e çıkarsaydı 50 kolon. Makine 40 çekilişte 200 kolonla test edildi ve 0,58 yaptı. Yani ortada fark edilmeyen büyük bir avantaj yok.</p>
+        <h3>6. Haftada 5 kolon × 3 çekiliş oynansa</h3>
+        <p class="note">Büyük ikramiye için beklenen süre <b>yaklaşık 64.000 yıl</b>. 50 yıl boyunca her çekilişte 5 kolon oynayan birinin en az bir kez 6 bilme ihtimali <b>%0,08</b>. Bir çekilişte 5 kolondan en az birinin ikramiye (2+ bilen) alma ihtimali %43; ama bu ikramiyelerin çoğu 30 TL civarında.</p>
+        <h3>Cevap</h3>
+        <div class="verdict">Kazanan kolon hesaplanamaz. Bu bir hesap ya da emek eksikliği değil; sıradaki çekilişin bilgisi geçmiş verinin içinde yok. %100'ün matematikte tek yolu 50.063.860 kolonun hepsini oynamak, bu da 1,25 milyar TL'ye mal olur. Makine her çekilişten sonra yeni sonucu kullanmaya devam eder, ama başarısı her zaman rastgele kolon seviyesinde kalır.</div>
+      </section>
+
+      <section class="panel">
         <h2>Motor teşhisi</h2>
         <p class="sub">Eksik olan motor mu, yoksa veride bulunacak bir işaret mi? Bunu ayırmak için motor, kusurunu önceden bildiğimiz bir makinede ve gerçek Süper Loto verisinde ayrı ayrı denendi.</p>
         <h3>1. Kusurlu makine (fizik simülasyonu)</h3>

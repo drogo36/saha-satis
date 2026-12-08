@@ -1,46 +1,15 @@
 {
- "at": 1796692926,
+ "at": 1796731768,
  "count": 45,
  "list": [
   {
-   "pair": "EOSTRY",
-   "sym": "EOS",
-   "last": 2.834,
-   "dailyPercent": 8.17,
-   "volTL": 85068089,
-   "atrPct": 7.91,
-   "rsi": 48.4,
-   "supports": [
-    {
-     "p": 2.4546874999999995,
-     "n": 16
-    },
-    {
-     "p": 1.8,
-     "n": 1
-    }
-   ],
-   "resistances": [
-    {
-     "p": 3.0855,
-     "n": 16
-    },
-    {
-     "p": 4.568,
-     "n": 1
-    }
-   ],
-   "signal": "",
-   "why": "desteğe uzak"
-  },
-  {
    "pair": "STRKTRY",
    "sym": "STRK",
-   "last": 2.79,
-   "dailyPercent": 2.57,
-   "volTL": 301374500,
-   "atrPct": 6.94,
-   "rsi": 44.2,
+   "last": 2.72,
+   "dailyPercent": -1.81,
+   "volTL": 268888227,
+   "atrPct": 6.41,
+   "rsi": 46.2,
    "supports": [
     {
      "p": 2.5766666666666667,
@@ -65,74 +34,134 @@
      "n": 1
     },
     {
-     "p": 3.6300000000000003,
-     "n": 3
+     "p": 3.24,
+     "n": 1
     }
    ],
    "signal": "",
    "why": "desteğe uzak"
   },
   {
-   "pair": "ERATRY",
-   "sym": "ERA",
-   "last": 2.604,
-   "dailyPercent": 2.97,
-   "volTL": 138429670,
-   "atrPct": 4.05,
-   "rsi": 57.3,
+   "pair": "EOSTRY",
+   "sym": "EOS",
+   "last": 2.859,
+   "dailyPercent": 2.36,
+   "volTL": 41688722,
+   "atrPct": 4.78,
+   "rsi": 53.9,
    "supports": [
     {
-     "p": 2.622,
-     "n": 1
+     "p": 2.660375,
+     "n": 8
     },
     {
-     "p": 2.5229999999999997,
-     "n": 5
+     "p": 2.4659999999999997,
+     "n": 3
     },
     {
-     "p": 2.431,
-     "n": 1
+     "p": 2.2946666666666666,
+     "n": 3
     }
    ],
    "resistances": [
     {
-     "p": 2.7355,
-     "n": 2
+     "p": 2.939,
+     "n": 4
     },
     {
-     "p": 2.8465,
-     "n": 2
+     "p": 3.1384,
+     "n": 10
     },
     {
-     "p": 3.0604000000000005,
-     "n": 15
+     "p": 4.568,
+     "n": 1
     }
    ],
    "signal": "",
-   "why": "destek test edilmedi"
+   "why": "desteğe uzak"
   },
   {
-   "pair": "ATMTRY",
-   "sym": "ATM",
-   "last": 35.121,
-   "dailyPercent": 1.8,
-   "volTL": 41734208,
-   "atrPct": 3.91,
-   "rsi": 52.1,
+   "pair": "NMRTRY",
+   "sym": "NMR",
+   "last": 415,
+   "dailyPercent": 28.45,
+   "volTL": 112948938,
+   "atrPct": 4.69,
+   "rsi": 71,
    "supports": [
     {
-     "p": 31.754399999999997,
+     "p": 343.78035714285716,
+     "n": 28
+    },
+    {
+     "p": 285.68,
+     "n": 2
+    }
+   ],
+   "resistances": [],
+   "signal": "",
+   "why": "üstte direnç yok"
+  },
+  {
+   "pair": "GLMRTRY",
+   "sym": "GLMR",
+   "last": 0.2025,
+   "dailyPercent": -14.92,
+   "volTL": 31433362,
+   "atrPct": 3.98,
+   "rsi": 22.8,
+   "supports": [],
+   "resistances": [
+    {
+     "p": 0.22235,
+     "n": 2
+    },
+    {
+     "p": 0.23467500000000002,
+     "n": 4
+    },
+    {
+     "p": 0.24545999999999996,
      "n": 5
+    }
+   ],
+   "signal": "",
+   "why": "güçlü destek yok"
+  },
+  {
+   "pair": "ZKTRY",
+   "sym": "ZK",
+   "last": 0.3382,
+   "dailyPercent": 11.4,
+   "volTL": 55126713,
+   "atrPct": 3.52,
+   "rsi": 52.2,
+   "supports": [
+    {
+     "p": 0.3101703703703703,
+     "n": 27
+    },
+    {
+     "p": 0.2786,
+     "n": 1
+    },
+    {
+     "p": 0.2677,
+     "n": 3
     }
    ],
    "resistances": [
     {
-     "p": 35.59864705882352,
-     "n": 17
+     "p": 0.355,
+     "n": 1
     },
     {
-     "p": 39.79492857142857,
-     "n": 14
+     "p": 0.3633,
+     "n": 1
+    },
+    {
+     "p": 0.4,
+     "n": 1
     }
    ],
    "signal": "",
@@ -141,12 +170,16 @@
   {
    "pair": "ALGOTRY",
    "sym": "ALGO",
-   "last": 5.551,
-   "dailyPercent": -10,
-   "volTL": 23183332,
-   "atrPct": 3.14,
-   "rsi": 35.3,
+   "last": 5.45,
+   "dailyPercent": -7.99,
+   "volTL": 22219865,
+   "atrPct": 2.9,
+   "rsi": 38.7,
    "supports": [
+    {
+     "p": 5.342,
+     "n": 1
+    },
     {
      "p": 5.088,
      "n": 2
@@ -154,23 +187,19 @@
     {
      "p": 4.7780000000000005,
      "n": 2
-    },
-    {
-     "p": 4.552,
-     "n": 1
     }
    ],
    "resistances": [
     {
-     "p": 5.608,
-     "n": 6
+     "p": 5.599857142857142,
+     "n": 7
     },
     {
-     "p": 6.016666666666666,
-     "n": 3
+     "p": 5.8165,
+     "n": 2
     },
     {
-     "p": 6.500500000000001,
+     "p": 5.975,
      "n": 2
     }
    ],
@@ -178,17 +207,187 @@
    "why": "desteğe uzak"
   },
   {
-   "pair": "XPLTRY",
-   "sym": "XPL",
-   "last": 1.305,
-   "dailyPercent": 7.85,
-   "volTL": 88382389,
-   "atrPct": 3.13,
-   "rsi": 62.1,
+   "pair": "LINEATRY",
+   "sym": "LINEA",
+   "last": 0.0921,
+   "dailyPercent": 6.47,
+   "volTL": 17880244,
+   "atrPct": 2.82,
+   "rsi": 58.2,
    "supports": [
     {
-     "p": 1.314,
+     "p": 0.08396923076923077,
+     "n": 26
+    },
+    {
+     "p": 0.0743,
      "n": 1
+    },
+    {
+     "p": 0.0685,
+     "n": 1
+    }
+   ],
+   "resistances": [
+    {
+     "p": 0.0914,
+     "n": 1
+    },
+    {
+     "p": 0.0954,
+     "n": 2
+    }
+   ],
+   "signal": "",
+   "why": "desteğe uzak"
+  },
+  {
+   "pair": "ERATRY",
+   "sym": "ERA",
+   "last": 2.484,
+   "dailyPercent": -2.4,
+   "volTL": 93812707,
+   "atrPct": 2.74,
+   "rsi": 42.3,
+   "supports": [
+    {
+     "p": 2.431,
+     "n": 1
+    },
+    {
+     "p": 2.3,
+     "n": 1
+    },
+    {
+     "p": 2.195,
+     "n": 1
+    }
+   ],
+   "resistances": [
+    {
+     "p": 2.5146666666666664,
+     "n": 6
+    },
+    {
+     "p": 2.622,
+     "n": 1
+    },
+    {
+     "p": 2.7230000000000003,
+     "n": 3
+    }
+   ],
+   "signal": "",
+   "why": "güçlü destek yok"
+  },
+  {
+   "pair": "GRVTTRY",
+   "sym": "GRVT",
+   "last": 6.485,
+   "dailyPercent": 14.11,
+   "volTL": 55126250,
+   "atrPct": 2.7,
+   "rsi": 73.6,
+   "supports": [
+    {
+     "p": 6.418,
+     "n": 1
+    },
+    {
+     "p": 6.124,
+     "n": 1
+    },
+    {
+     "p": 5.7465,
+     "n": 2
+    }
+   ],
+   "resistances": [],
+   "signal": "",
+   "why": "üstte direnç yok"
+  },
+  {
+   "pair": "KAITOTRY",
+   "sym": "KAITO",
+   "last": 6.305,
+   "dailyPercent": 12.41,
+   "volTL": 40852447,
+   "atrPct": 2.64,
+   "rsi": 54.9,
+   "supports": [
+    {
+     "p": 5.925699999999999,
+     "n": 10
+    },
+    {
+     "p": 5.4915,
+     "n": 4
+    }
+   ],
+   "resistances": [
+    {
+     "p": 6.582,
+     "n": 1
+    },
+    {
+     "p": 6.868,
+     "n": 1
+    },
+    {
+     "p": 6.999,
+     "n": 1
+    }
+   ],
+   "signal": "",
+   "why": "desteğe uzak"
+  },
+  {
+   "pair": "ATMTRY",
+   "sym": "ATM",
+   "last": 35.098,
+   "dailyPercent": 2.15,
+   "volTL": 45985839,
+   "atrPct": 2.62,
+   "rsi": 50,
+   "supports": [
+    {
+     "p": 34.50366666666667,
+     "n": 9
+    },
+    {
+     "p": 31.754399999999997,
+     "n": 5
+    }
+   ],
+   "resistances": [
+    {
+     "p": 35.932,
+     "n": 4
+    },
+    {
+     "p": 38.753750000000004,
+     "n": 16
+    },
+    {
+     "p": 41.6,
+     "n": 2
+    }
+   ],
+   "signal": "",
+   "why": "destek test edilmedi"
+  },
+  {
+   "pair": "XPLTRY",
+   "sym": "XPL",
+   "last": 1.324,
+   "dailyPercent": 10.79,
+   "volTL": 80020692,
+   "atrPct": 2.4,
+   "rsi": 53.2,
+   "supports": [
+    {
+     "p": 1.3045,
+     "n": 2
     },
     {
      "p": 1.2439999999999998,
@@ -201,138 +400,98 @@
    ],
    "resistances": [
     {
+     "p": 1.3615,
+     "n": 2
+    },
+    {
      "p": 1.394,
      "n": 1
     },
     {
      "p": 1.548,
      "n": 1
+    }
+   ],
+   "signal": "",
+   "why": "dönüş mumu yok"
+  },
+  {
+   "pair": "HNTTRY",
+   "sym": "HNT",
+   "last": 9.55,
+   "dailyPercent": 0,
+   "volTL": 10825177,
+   "atrPct": 2.39,
+   "rsi": 51.5,
+   "supports": [
+    {
+     "p": 9.208571428571428,
+     "n": 7
     },
     {
-     "p": 2.3253529411764706,
-     "n": 17
+     "p": 8.42,
+     "n": 1
+    },
+    {
+     "p": 8.1,
+     "n": 1
+    }
+   ],
+   "resistances": [
+    {
+     "p": 9.81090909090909,
+     "n": 11
+    },
+    {
+     "p": 10.15,
+     "n": 1
+    },
+    {
+     "p": 10.32,
+     "n": 1
     }
    ],
    "signal": "",
    "why": "desteğe uzak"
   },
   {
-   "pair": "GLMRTRY",
-   "sym": "GLMR",
-   "last": 0.2387,
-   "dailyPercent": -6.76,
-   "volTL": 10830454,
-   "atrPct": 2.73,
-   "rsi": 47.8,
+   "pair": "LPTTRY",
+   "sym": "LPT",
+   "last": 54.49,
+   "dailyPercent": 16.66,
+   "volTL": 13272686,
+   "atrPct": 2.3,
+   "rsi": 86.6,
    "supports": [
     {
-     "p": 0.23745,
-     "n": 2
+     "p": 53.903076923076924,
+     "n": 13
     },
     {
-     "p": 0.2319,
-     "n": 2
+     "p": 50.91,
+     "n": 3
     },
     {
-     "p": 0.2248,
-     "n": 1
+     "p": 49.18333333333334,
+     "n": 3
     }
    ],
-   "resistances": [
-    {
-     "p": 0.24545999999999996,
-     "n": 5
-    },
-    {
-     "p": 0.2544,
-     "n": 1
-    },
-    {
-     "p": 0.26217500000000005,
-     "n": 4
-    }
-   ],
-   "signal": "",
-   "why": "RSI 48"
-  },
-  {
-   "pair": "GRVTTRY",
-   "sym": "GRVT",
-   "last": 6.039,
-   "dailyPercent": 17.83,
-   "volTL": 38045969,
-   "atrPct": 2.71,
-   "rsi": 68.8,
-   "supports": [
-    {
-     "p": 5.7465,
-     "n": 2
-    },
-    {
-     "p": 5.24372,
-     "n": 25
-    },
-    {
-     "p": 4.631,
-     "n": 1
-    }
-   ],
-   "resistances": [
-    {
-     "p": 6.124,
-     "n": 1
-    }
-   ],
+   "resistances": [],
    "signal": "",
    "why": "üstte direnç yok"
   },
   {
-   "pair": "KAITOTRY",
-   "sym": "KAITO",
-   "last": 6.318,
-   "dailyPercent": 9.99,
-   "volTL": 33503107,
-   "atrPct": 2.71,
-   "rsi": 74.8,
-   "supports": [
-    {
-     "p": 6.215,
-     "n": 1
-    },
-    {
-     "p": 5.736916666666667,
-     "n": 12
-    }
-   ],
-   "resistances": [
-    {
-     "p": 6.868,
-     "n": 1
-    },
-    {
-     "p": 7.322,
-     "n": 2
-    },
-    {
-     "p": 7.618399999999999,
-     "n": 5
-    }
-   ],
-   "signal": "",
-   "why": "desteğe uzak"
-  },
-  {
    "pair": "MEMETRY",
    "sym": "MEME",
-   "last": 0.01945,
-   "dailyPercent": -8.47,
-   "volTL": 76116315,
-   "atrPct": 2.64,
-   "rsi": 39.3,
+   "last": 0.0193,
+   "dailyPercent": -4.36,
+   "volTL": 57492217,
+   "atrPct": 2.1,
+   "rsi": 40.9,
    "supports": [
     {
-     "p": 0.01918,
-     "n": 1
+     "p": 0.01917,
+     "n": 2
     },
     {
      "p": 0.01846,
@@ -349,8 +508,8 @@
      "n": 2
     },
     {
-     "p": 0.02009,
-     "n": 1
+     "p": 0.0201,
+     "n": 2
     },
     {
      "p": 0.02055,
@@ -358,194 +517,7 @@
     }
    ],
    "signal": "",
-   "why": "güçlü destek yok"
-  },
-  {
-   "pair": "ZKTRY",
-   "sym": "ZK",
-   "last": 0.3318,
-   "dailyPercent": 8.43,
-   "volTL": 10528875,
-   "atrPct": 2.5,
-   "rsi": 60.6,
-   "supports": [
-    {
-     "p": 0.30974999999999997,
-     "n": 22
-    },
-    {
-     "p": 0.29345,
-     "n": 2
-    },
-    {
-     "p": 0.28769999999999996,
-     "n": 2
-    }
-   ],
-   "resistances": [
-    {
-     "p": 0.3299,
-     "n": 3
-    },
-    {
-     "p": 0.355,
-     "n": 1
-    },
-    {
-     "p": 0.3633,
-     "n": 1
-    }
-   ],
-   "signal": "",
-   "why": "desteğe uzak"
-  },
-  {
-   "pair": "LINEATRY",
-   "sym": "LINEA",
-   "last": 0.0837,
-   "dailyPercent": 4.49,
-   "volTL": 15133538,
-   "atrPct": 2.49,
-   "rsi": 49.3,
-   "supports": [
-    {
-     "p": 0.0818,
-     "n": 7
-    },
-    {
-     "p": 0.07862,
-     "n": 5
-    },
-    {
-     "p": 0.0743,
-     "n": 1
-    }
-   ],
-   "resistances": [
-    {
-     "p": 0.08687142857142859,
-     "n": 14
-    },
-    {
-     "p": 0.0914,
-     "n": 1
-    },
-    {
-     "p": 0.0954,
-     "n": 2
-    }
-   ],
-   "signal": "",
-   "why": "desteğe uzak"
-  },
-  {
-   "pair": "HNTTRY",
-   "sym": "HNT",
-   "last": 9.5,
-   "dailyPercent": -4.62,
-   "volTL": 12639178,
-   "atrPct": 2.43,
-   "rsi": 44.6,
-   "supports": [
-    {
-     "p": 9.375,
-     "n": 2
-    },
-    {
-     "p": 9.114999999999998,
-     "n": 4
-    },
-    {
-     "p": 8.42,
-     "n": 1
-    }
-   ],
-   "resistances": [
-    {
-     "p": 9.794,
-     "n": 10
-    },
-    {
-     "p": 10.15,
-     "n": 1
-    },
-    {
-     "p": 10.32,
-     "n": 1
-    }
-   ],
-   "signal": "",
-   "why": "destek test edilmedi"
-  },
-  {
-   "pair": "FLOWTRY",
-   "sym": "FLOW",
-   "last": 0.61,
-   "dailyPercent": 2.18,
-   "volTL": 20520149,
-   "atrPct": 2.29,
-   "rsi": 54.3,
-   "supports": [
-    {
-     "p": 0.5866666666666666,
-     "n": 3
-    },
-    {
-     "p": 0.5665,
-     "n": 2
-    },
-    {
-     "p": 0.5455000000000001,
-     "n": 2
-    }
-   ],
-   "resistances": [
-    {
-     "p": 0.627,
-     "n": 1
-    },
-    {
-     "p": 0.641,
-     "n": 1
-    },
-    {
-     "p": 0.653,
-     "n": 1
-    }
-   ],
-   "signal": "",
-   "why": "desteğe uzak"
-  },
-  {
-   "pair": "LITTRY",
-   "sym": "LIT",
-   "last": 94.55,
-   "dailyPercent": -9.37,
-   "volTL": 13244449,
-   "atrPct": 2.23,
-   "rsi": 34.3,
-   "supports": [
-    {
-     "p": 90,
-     "n": 1
-    }
-   ],
-   "resistances": [
-    {
-     "p": 100.63,
-     "n": 2
-    },
-    {
-     "p": 102.81,
-     "n": 1
-    },
-    {
-     "p": 106.954,
-     "n": 5
-    }
-   ],
-   "signal": "",
-   "why": "güçlü destek yok"
+   "why": "dönüş mumu yok"
   }
  ]
 }

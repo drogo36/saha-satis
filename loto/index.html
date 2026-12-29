@@ -984,17 +984,54 @@ var DATA = [
 var AYLAR = ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"];
 function isoToTr(iso) { var p = iso.split("-"); return (+p[2]) + " " + AYLAR[+p[1] - 1] + " " + p[0]; }
 function trToIso(d) { var p = d.split(" "); var m = AYLAR.indexOf(p[1]) + 1; return p[2] + "-" + (m < 10 ? "0" : "") + m + "-" + (+p[0] < 10 ? "0" : "") + p[0]; }
+var BUILTIN_SON = trToIso(DATA[DATA.length - 1].d);
+/* Otomatik gelen sonuçlar (son indirilen kopya) */
+var OTO = [];
+try { OTO = JSON.parse(localStorage.getItem("otoSonuc") || "[]") || []; } catch (e) { OTO = []; }
 var EXTRA = [];
 try { EXTRA = JSON.parse(localStorage.getItem("ekCekilisler") || "[]") || []; } catch (e) { EXTRA = []; }
 (function () {
   var have = {}; DATA.forEach(function (r) { have[trToIso(r.d)] = 1; });
-  EXTRA.sort(function (a, b) { return a.iso < b.iso ? -1 : 1; }).forEach(function (x) {
+  var gelen = {}; OTO.forEach(function (x) { gelen[x.iso] = 1; });
+  OTO.concat(EXTRA.filter(function (x) { return !gelen[x.iso]; })).sort(function (a, b) { return a.iso < b.iso ? -1 : 1; }).forEach(function (x) {
     if (have[x.iso]) return;
     var yr = x.iso.slice(0, 4), no = DATA.filter(function (r) { return r.d.slice(-4) === yr; }).length + 1;
-    DATA.push({ no: no, d: isoToTr(x.iso), n: x.n.slice().sort(function (a, b) { return a - b; }), ek: true });
+    DATA.push({ no: no, d: isoToTr(x.iso), n: x.n.slice().sort(function (a, b) { return a - b; }), ek: !gelen[x.iso] });
   });
   DATA.sort(function (a, b) { return trToIso(a.d) < trToIso(b.d) ? -1 : 1; });
 })();
+/* ---------- Sonuçları kendiliğinden güncelle ---------- */
+var OTO_URL = "https://raw.githubusercontent.com/murattksz-hue/Super-Loto/main/superloto.csv";
+function otoDurum(t) {
+  var el = document.getElementById("otoDurum");
+  if (!el) { var h = document.getElementById("opSub"); if (!h) return; el = document.createElement("p"); el.id = "otoDurum"; el.className = "sub"; h.parentNode.insertBefore(el, h); }
+  el.textContent = t;
+}
+function otoOku(csv) {
+  var out = [], goren = {};
+  csv.split(/\r?\n/).forEach(function (line) {
+    var c = line.split(",");
+    if (c.length < 8 || !/^\d{4}-\d{2}-\d{2}$/.test(c[1]) || c[1] <= BUILTIN_SON || goren[c[1]]) return;
+    var n = c.slice(2, 8).map(Number), u = {};
+    n.forEach(function (v) { if (v >= 1 && v <= 60 && v % 1 === 0) u[v] = 1; });
+    if (Object.keys(u).length !== 6) return;
+    goren[c[1]] = 1; out.push({ iso: c[1], n: n.sort(function (a, b) { return a - b; }) });
+  });
+  return out.sort(function (a, b) { return a.iso < b.iso ? -1 : 1; });
+}
+function otoKontrol() {
+  var son = function () { return DATA[DATA.length - 1].d; };
+  fetch(OTO_URL, { cache: "no-store" }).then(function (r) { if (!r.ok) throw 0; return r.text(); }).then(function (t) {
+    var yeni = otoOku(t), j = JSON.stringify(yeni);
+    if (yeni.length >= OTO.length && j !== JSON.stringify(OTO)) {
+      localStorage.setItem("otoSonuc", j);
+      if (localStorage.getItem("otoSonuc") === j) { location.reload(); return; }
+    }
+    otoDurum("Sonuçlar otomatik güncelleniyor. Makinedeki son çekiliş: " + son() + ".");
+  }).catch(function () { otoDurum("Yeni sonuçlar şu an alınamadı. Makinedeki son çekiliş: " + son() + ". Gerekirse aşağıdan elle ekleyebilirsin."); });
+}
+setTimeout(otoKontrol, 0);
+document.addEventListener("visibilitychange", function () { if (!document.hidden) otoKontrol(); });
 var REAL = DATA.slice(-4).reverse().map(function (r) { return { d: r.d, n: r.n }; });
 
 /* ---------- Durum ---------- */
